@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Design Options — Laiba Zaheer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #111; color: #fff; }
+
+    .picker-bar {
+      background: #1a1a1a; border-bottom: 1px solid #333;
+      padding: 14px 5%; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 200;
+    }
+    .picker-bar span { font-size: 0.85rem; color: #aaa; font-weight: 600; }
+    .design-btn {
+      padding: 7px 20px; border-radius: 6px; border: none; cursor: pointer;
+      font-size: 0.85rem; font-weight: 600; transition: opacity 0.2s;
+    }
+    .design-btn.active { outline: 3px solid #fff; outline-offset: 2px; }
+    #btn-dark { background: #06b6d4; color: #0f172a; }
+    #btn-light { background: #3b82f6; color: #fff; }
+    #btn-slate { background: #10b981; color: #fff; }
+
+    .design { display: none; }
+    .design.active { display: block; }
+
+    /* ─────────────────────────────────────────────────
+       DESIGN A — DARK TECH  (slate-950 + cyan)
+    ───────────────────────────────────────────────── */
+    #design-dark {
+      background: #020617;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #e2e8f0;
+    }
+    #design-dark nav {
+      background: rgba(2,6,23,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(6,182,212,0.15);
+      padding: 0 6%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #design-dark .logo { font-weight: 800; font-size: 1.05rem; color: #06b6d4; letter-spacing: -0.5px; }
+    #design-dark .nav-links a { color: #94a3b8; font-size: 0.88rem; font-weight: 500; text-decoration: none; margin-left: 2rem; }
+    #design-dark .nav-links a:hover { color: #06b6d4; }
+
+    #design-dark .hero {
+      min-height: 90vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 8%;
+      position: relative; overflow: hidden;
+    }
+    #design-dark .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -100px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #design-dark .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: #06b6d4; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    #design-dark .hero-eyebrow::before { content: ''; width: 40px; height: 2px; background: #06b6d4; }
+    #design-dark .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800; letter-spacing: -2px; line-height: 1.05;
+      margin-bottom: 0.4rem; color: #f1f5f9;
+    }
+    #design-dark .hero h1 em { font-style: normal; color: #06b6d4; }
+    #design-dark .hero-role {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #64748b; font-weight: 500; margin-bottom: 1.5rem;
+    }
+    #design-dark .hero-desc {
+      max-width: 520px; color: #94a3b8; font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    #design-dark .hero-cta { display: flex; gap: 1rem; }
+    #design-dark .cta-primary {
+      background: #06b6d4; color: #020617;
+      padding: 13px 32px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    }
+    #design-dark .cta-ghost {
+      border: 1px solid #334155; color: #94a3b8;
+      padding: 13px 32px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    #design-dark .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      border-top: 1px solid #1e293b; padding-top: 2rem;
+    }
+    #design-dark .stat-num { font-size: 2rem; font-weight: 800; color: #06b6d4; }
+    #design-dark .stat-label { font-size: 0.75rem; color: #475569; text-transform: uppercase; letter-spacing: 1px; }
+
+    #design-dark .section { padding: 80px 8%; }
+    #design-dark .section-alt { background: #0a0f1e; }
+    #design-dark .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #06b6d4; margin-bottom: 0.5rem; }
+    #design-dark .section h2 { font-size: 2rem; font-weight: 800; color: #f1f5f9; margin-bottom: 2rem; }
+
+    #design-dark .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+    #design-dark .project-card {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 12px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    #design-dark .project-card:hover { border-color: #06b6d4; transform: translateY(-4px); }
+    #design-dark .card-top { height: 10px; }
+    #design-dark .card-top.ml { background: linear-gradient(90deg, #06b6d4, #0284c7); }
+    #design-dark .card-top.dwh { background: linear-gradient(90deg, #10b981, #0d9488); }
+    #design-dark .card-body { padding: 1.5rem; }
+    #design-dark .card-domain { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #475569; margin-bottom: 0.5rem; }
+    #design-dark .card-body h3 { font-size: 1.05rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.6rem; }
+    #design-dark .card-body p { font-size: 0.85rem; color: #64748b; line-height: 1.6; margin-bottom: 1rem; }
+    #design-dark .stack-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+    #design-dark .s-tag { background: #1e293b; color: #94a3b8; padding: 3px 10px; border-radius: 4px; font-size: 0.73rem; }
+    #design-dark .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-top: 1px solid #1e293b; }
+    #design-dark .view-link { color: #06b6d4; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+
+    #design-dark .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+    #design-dark .skill-group h4 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #475569; margin-bottom: 0.8rem; }
+    #design-dark .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    #design-dark .skill-pill { background: #1e293b; color: #94a3b8; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; }
+
+    /* ─────────────────────────────────────────────────
+       DESIGN B — CLEAN PRO  (white + navy + blue)
+    ───────────────────────────────────────────────── */
+    #design-light {
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #0f172a;
+    }
+    #design-light nav {
+      background: #fff; border-bottom: 1px solid #e2e8f0;
+      padding: 0 6%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #design-light .logo { font-weight: 800; font-size: 1.1rem; color: #0f172a; }
+    #design-light .logo span { color: #2563eb; }
+    #design-light .nav-links a { color: #64748b; font-size: 0.88rem; font-weight: 500; text-decoration: none; margin-left: 2rem; }
+    #design-light .nav-links a:hover { color: #2563eb; }
+
+    #design-light .hero {
+      min-height: 90vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      padding: 0 8%;
+      background: #f8fafc;
+    }
+    #design-light .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #dbeafe; color: #1d4ed8;
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 1.5rem;
+    }
+    #design-light .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    #design-light .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800; letter-spacing: -1.5px; line-height: 1.1;
+      margin-bottom: 1rem; color: #0f172a;
+    }
+    #design-light .hero h1 strong { color: #2563eb; }
+    #design-light .hero-desc { color: #475569; font-size: 1rem; line-height: 1.7; max-width: 460px; margin-bottom: 2rem; }
+    #design-light .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    #design-light .cta-primary {
+      background: #2563eb; color: #fff;
+      padding: 13px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+    }
+    #design-light .cta-ghost {
+      border: 2px solid #e2e8f0; color: #475569;
+      padding: 11px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    #design-light .hero-visual {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    #design-light .metric-card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    #design-light .metric-icon { font-size: 1.8rem; }
+    #design-light .metric-val { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+    #design-light .metric-desc { font-size: 0.8rem; color: #94a3b8; }
+
+    #design-light .section { padding: 80px 8%; }
+    #design-light .section-alt { background: #f8fafc; }
+    #design-light .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #2563eb; margin-bottom: 0.5rem; }
+    #design-light .section h2 { font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 2rem; }
+
+    #design-light .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+    #design-light .project-card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 16px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #design-light .project-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(37,99,235,0.1); }
+    #design-light .card-img {
+      height: 180px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+    }
+    #design-light .card-img.ml { background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 100%); }
+    #design-light .card-img.dwh { background: linear-gradient(160deg, #064e3b 0%, #065f46 100%); }
+    #design-light .card-img-title { color: #fff; font-size: 1.1rem; font-weight: 700; }
+    #design-light .card-img-sub { color: rgba(255,255,255,0.6); font-size: 0.78rem; margin-top: 2px; }
+    #design-light .card-body { padding: 1.5rem; }
+    #design-light .card-body p { color: #475569; font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.2rem; }
+    #design-light .stack-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    #design-light .s-tag { background: #f1f5f9; color: #475569; padding: 4px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+    #design-light .card-foot { display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-top: 1px solid #f1f5f9; }
+    #design-light .view-link { color: #2563eb; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+
+    #design-light .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+    #design-light .skill-group h4 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; margin-bottom: 0.8rem; }
+    #design-light .skill-pill { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin: 3px; }
+
+    /* ─────────────────────────────────────────────────
+       DESIGN C — SLATE MINIMAL  (light gray + emerald)
+    ───────────────────────────────────────────────── */
+    #design-slate {
+      background: #f9fafb;
+      font-family: 'Georgia', -apple-system, serif;
+      color: #111827;
+    }
+    #design-slate nav {
+      background: #111827;
+      padding: 0 6%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #design-slate .logo { font-weight: 700; font-size: 1.05rem; color: #fff; font-family: -apple-system, sans-serif; }
+    #design-slate .logo em { font-style: normal; color: #10b981; }
+    #design-slate .nav-links a { color: #9ca3af; font-size: 0.85rem; font-family: -apple-system, sans-serif; text-decoration: none; margin-left: 2rem; }
+    #design-slate .nav-links a:hover { color: #10b981; }
+
+    #design-slate .hero {
+      min-height: 90vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 8%; background: #111827;
+    }
+    #design-slate .hero-eyebrow {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      color: #10b981; margin-bottom: 1.5rem;
+    }
+    #design-slate .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      color: #f9fafb; margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    #design-slate .hero h1 span { color: #10b981; }
+    #design-slate .hero-desc {
+      font-family: -apple-system, sans-serif;
+      max-width: 520px; color: #9ca3af; font-size: 1rem; line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    #design-slate .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    #design-slate .cta-primary {
+      background: #10b981; color: #fff;
+      padding: 13px 32px; border-radius: 6px;
+      text-decoration: none; font-family: -apple-system, sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+    }
+    #design-slate .cta-ghost {
+      border: 1px solid #374151; color: #9ca3af;
+      padding: 13px 32px; border-radius: 6px;
+      text-decoration: none; font-family: -apple-system, sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+    }
+    #design-slate .divider { height: 4px; background: linear-gradient(90deg, #10b981, #3b82f6, transparent); }
+
+    #design-slate .section { padding: 80px 8%; background: #f9fafb; }
+    #design-slate .section-alt { background: #fff; }
+    #design-slate .section-label {
+      font-family: -apple-system, sans-serif;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: #10b981; margin-bottom: 0.5rem;
+    }
+    #design-slate .section h2 {
+      font-size: 2rem; font-weight: 700; color: #111827; margin-bottom: 2rem;
+    }
+
+    #design-slate .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+    #design-slate .project-card {
+      background: #fff; border: 1px solid #e5e7eb;
+      border-radius: 8px; overflow: hidden;
+      font-family: -apple-system, sans-serif;
+      transition: box-shadow 0.2s;
+    }
+    #design-slate .project-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    #design-slate .card-bar { height: 6px; }
+    #design-slate .card-bar.ml { background: #10b981; }
+    #design-slate .card-bar.dwh { background: #3b82f6; }
+    #design-slate .card-body { padding: 1.8rem; }
+    #design-slate .card-domain { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #10b981; margin-bottom: 0.5rem; }
+    #design-slate .card-body h3 { font-size: 1.1rem; font-weight: 700; color: #111827; margin-bottom: 0.6rem; font-family: -apple-system, sans-serif; }
+    #design-slate .card-body p { font-size: 0.88rem; color: #6b7280; line-height: 1.6; margin-bottom: 1.2rem; }
+    #design-slate .stack-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    #design-slate .s-tag { background: #f3f4f6; color: #374151; padding: 4px 10px; border-radius: 4px; font-size: 0.73rem; }
+    #design-slate .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.8rem; border-top: 1px solid #f3f4f6; }
+    #design-slate .view-link { color: #10b981; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+
+    #design-slate .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+    #design-slate .skill-group h4 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-bottom: 0.8rem; font-family: -apple-system, sans-serif; }
+    #design-slate .skill-pill { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-family: -apple-system, sans-serif; display: inline-block; margin: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- PICKER -->
+<div class="picker-bar">
+  <span>Pick a design:</span>
+  <button class="design-btn active" id="btn-dark" onclick="show('dark')">A — Dark Tech (Cyan)</button>
+  <button class="design-btn" id="btn-light" onclick="show('light')">B — Clean Pro (Blue)</button>
+  <button class="design-btn" id="btn-slate" onclick="show('slate')">C — Minimal (Emerald)</button>
+</div>
+
+<!-- ══════════════ DESIGN A: DARK TECH ══════════════ -->
+<div id="design-dark" class="design active">
+  <nav>
+    <div class="logo">Laiba Zaheer</div>
+    <div class="nav-links">
+      <a href="#">About</a><a href="#">Skills</a><a href="#">Projects</a><a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Data · ML · Engineering</div>
+    <h1>Laiba<br/><em>Zaheer.</em></h1>
+    <div class="hero-role">Data Scientist &amp; ML Engineer</div>
+    <p class="hero-desc">Building intelligent systems from raw data — ML research, data pipelines, and BI dashboards that drive real decisions.</p>
+    <div class="hero-cta">
+      <a href="#" class="cta-primary">View Projects</a>
+      <a href="#" class="cta-ghost">LinkedIn ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">2</div><div class="stat-label">Projects</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">ML Models</div></div>
+      <div><div class="stat-num">207</div><div class="stat-label">Sensors</div></div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-label">Skills</div>
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags"><span class="skill-pill">Python</span><span class="skill-pill">SQL</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning</h4>
+        <div class="skill-tags"><span class="skill-pill">scikit-learn</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">LSTM</span><span class="skill-pill">Random Forest</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Data Engineering</h4>
+        <div class="skill-tags"><span class="skill-pill">Apache Airflow</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">Docker</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>BI &amp; Analytics</h4>
+        <div class="skill-tags"><span class="skill-pill">Power BI</span><span class="skill-pill">Star Schema</span><span class="skill-pill">Kimball DWH</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Projects</div>
+    <h2>What I've Built</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="card-top ml"></div>
+        <div class="card-body">
+          <div class="card-domain">Machine Learning · Research</div>
+          <h3>Traffic Speed Prediction — METR-LA</h3>
+          <p>Comparative study of Linear Regression, Random Forest, and LSTM on 207 LA highway sensors. RF achieved MAE 1.41 mph, 85% better than baseline.</p>
+          <div class="stack-row">
+            <span class="s-tag">Python</span><span class="s-tag">scikit-learn</span><span class="s-tag">TensorFlow</span><span class="s-tag">LSTM</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#334155;font-size:0.78rem;">Research Paper</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-top dwh"></div>
+        <div class="card-body">
+          <div class="card-domain">Data Warehousing · BI Dashboard</div>
+          <h3>Healthcare DWH — HIV/TB Clinic Analytics</h3>
+          <p>End-to-end warehouse for an HIV/TB clinic — Airflow ETL from MySQL to PostgreSQL, Kimball star schema, Power BI dashboard for clinic KPIs.</p>
+          <div class="stack-row">
+            <span class="s-tag">Apache Airflow</span><span class="s-tag">PostgreSQL</span><span class="s-tag">Power BI</span><span class="s-tag">Docker</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#334155;font-size:0.78rem;">Academic Project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DESIGN B: CLEAN PRO ══════════════ -->
+<div id="design-light" class="design">
+  <nav>
+    <div class="logo">Laiba <span>Zaheer</span></div>
+    <div class="nav-links">
+      <a href="#">About</a><a href="#">Skills</a><a href="#">Projects</a><a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <div class="hero-tag">Open to Opportunities</div>
+      <h1>Building data systems that <strong>matter.</strong></h1>
+      <p class="hero-desc">ML research, data warehousing, and BI dashboards. I turn complex datasets into clear, actionable insights.</p>
+      <div class="hero-cta">
+        <a href="#" class="cta-primary">View Projects</a>
+        <a href="#" class="cta-ghost">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="metric-card">
+        <div class="metric-icon">🚦</div>
+        <div>
+          <div class="metric-val">1.41 mph MAE</div>
+          <div class="metric-desc">Random Forest on METR-LA traffic data</div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🏥</div>
+        <div>
+          <div class="metric-val">HIV/TB Analytics</div>
+          <div class="metric-desc">Airflow → PostgreSQL → Power BI pipeline</div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">📊</div>
+        <div>
+          <div class="metric-val">207 Sensors</div>
+          <div class="metric-desc">LA highway sensors analyzed over 4 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-label">Skills</div>
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <span class="skill-pill">Python</span><span class="skill-pill">SQL</span>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning</h4>
+        <span class="skill-pill">scikit-learn</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">LSTM</span><span class="skill-pill">Random Forest</span>
+      </div>
+      <div class="skill-group">
+        <h4>Data Engineering</h4>
+        <span class="skill-pill">Apache Airflow</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">Docker</span>
+      </div>
+      <div class="skill-group">
+        <h4>BI &amp; Analytics</h4>
+        <span class="skill-pill">Power BI</span><span class="skill-pill">Star Schema</span><span class="skill-pill">Kimball DWH</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Projects</div>
+    <h2>What I've Built</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="card-img ml">
+          <div class="card-img-title">Traffic Speed Prediction</div>
+          <div class="card-img-sub">Machine Learning · Research Paper</div>
+        </div>
+        <div class="card-body">
+          <p>Comparative study of Linear Regression, Random Forest, and LSTM on 207 LA highway sensors. RF achieved 85% improvement over baseline.</p>
+          <div class="stack-row">
+            <span class="s-tag">Python</span><span class="s-tag">scikit-learn</span><span class="s-tag">TensorFlow</span><span class="s-tag">LSTM</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#94a3b8;font-size:0.75rem;">Research Paper</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-img dwh">
+          <div class="card-img-title">Healthcare DWH &amp; BI</div>
+          <div class="card-img-sub">Data Warehousing · Dashboard</div>
+        </div>
+        <div class="card-body">
+          <p>End-to-end warehouse for an HIV/TB clinic — Airflow ETL from MySQL to PostgreSQL, Kimball star schema, Power BI dashboard.</p>
+          <div class="stack-row">
+            <span class="s-tag">Apache Airflow</span><span class="s-tag">PostgreSQL</span><span class="s-tag">Power BI</span><span class="s-tag">Docker</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#94a3b8;font-size:0.75rem;">Academic Project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DESIGN C: SLATE MINIMAL ══════════════ -->
+<div id="design-slate" class="design">
+  <nav>
+    <div class="logo">Laiba <em>Zaheer</em></div>
+    <div class="nav-links">
+      <a href="#">About</a><a href="#">Skills</a><a href="#">Projects</a><a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Data Scientist &amp; ML Engineer</div>
+    <h1>Turning data into<br/><span>decisions.</span></h1>
+    <p class="hero-desc">ML research, data pipelines, and BI dashboards. I work across the full data stack — from raw sensor data to executive dashboards.</p>
+    <div class="hero-cta">
+      <a href="#" class="cta-primary">View Projects</a>
+      <a href="#" class="cta-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section section-alt">
+    <div class="section-label">Skills</div>
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <span class="skill-pill">Python</span><span class="skill-pill">SQL</span>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning</h4>
+        <span class="skill-pill">scikit-learn</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">LSTM</span><span class="skill-pill">Random Forest</span>
+      </div>
+      <div class="skill-group">
+        <h4>Data Engineering</h4>
+        <span class="skill-pill">Apache Airflow</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">Docker</span>
+      </div>
+      <div class="skill-group">
+        <h4>BI &amp; Analytics</h4>
+        <span class="skill-pill">Power BI</span><span class="skill-pill">Star Schema</span><span class="skill-pill">Kimball</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Projects</div>
+    <h2>What I've Built</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="card-bar ml"></div>
+        <div class="card-body">
+          <div class="card-domain">Machine Learning · Research</div>
+          <h3>Traffic Speed Prediction — METR-LA</h3>
+          <p>Comparative study of Linear Regression, Random Forest, and LSTM on 207 LA highway sensors. RF achieved MAE 1.41 mph, 85% better than baseline.</p>
+          <div class="stack-row">
+            <span class="s-tag">Python</span><span class="s-tag">scikit-learn</span><span class="s-tag">TensorFlow</span><span class="s-tag">LSTM</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#9ca3af;font-size:0.78rem;">Research Paper</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="card-bar dwh"></div>
+        <div class="card-body">
+          <div class="card-domain">Data Warehousing · BI Dashboard</div>
+          <h3>Healthcare DWH — HIV/TB Clinic Analytics</h3>
+          <p>End-to-end warehouse for an HIV/TB clinic — Airflow ETL from MySQL to PostgreSQL, Kimball star schema, Power BI KPI dashboard.</p>
+          <div class="stack-row">
+            <span class="s-tag">Apache Airflow</span><span class="s-tag">PostgreSQL</span><span class="s-tag">Power BI</span><span class="s-tag">Docker</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <a href="#" class="view-link">View Project →</a>
+          <span style="color:#9ca3af;font-size:0.78rem;">Academic Project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(name) {
+    document.querySelectorAll('.design').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.design-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('design-' + name).classList.add('active');
+    document.getElementById('btn-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>

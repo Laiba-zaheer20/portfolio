@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laiba Zaheer — Portfolio Mockup</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      background: #f8f9fb;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+      z-index: 100;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; color: #1a1a2e; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { text-decoration: none; color: #555; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: #4f46e5; }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 10%; }
+    section:nth-child(even) { background: #fff; }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #4f46e5; margin-bottom: 0.5rem;
+    }
+    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: #1a1a2e; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(135deg, #f8f9fb 0%, #ede9fe 100%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #ede9fe; color: #4f46e5;
+      padding: 4px 14px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    #hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800; letter-spacing: -1.5px;
+      line-height: 1.1; margin-bottom: 1rem; color: #1a1a2e;
+    }
+    #hero h1 span { color: #4f46e5; }
+    .hero-subtitle {
+      font-size: 1.15rem; color: #555; max-width: 540px; margin-bottom: 2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: #4f46e5; color: #fff;
+      padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-outline {
+      border: 2px solid #4f46e5; color: #4f46e5;
+      padding: 11px 28px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3rem;
+    }
+    .hero-stat-num { font-size: 2rem; font-weight: 800; color: #4f46e5; }
+    .hero-stat-label { font-size: 0.8rem; color: #888; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+    .about-avatar {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; color: #fff; font-weight: 700;
+    }
+    .about-text p { color: #444; margin-bottom: 1rem; font-size: 1rem; }
+    .about-links { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .tag-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f0f0f8; color: #4f46e5;
+      padding: 7px 16px; border-radius: 6px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    }
+
+    /* ── SKILLS ── */
+    .skills-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+    .skill-group h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 0.8rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: #f0f0f8; color: #4f46e5;
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 2rem; }
+    .project-card {
+      background: #fff; border: 1px solid #e5e7eb;
+      border-radius: 12px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(79,70,229,0.12); }
+    .project-card-banner {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .banner-ml { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .banner-dwh { background: linear-gradient(135deg, #0f4c81 0%, #1a7abf 100%); }
+    .project-card-body { padding: 1.5rem; }
+    .project-domain {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+      color: #4f46e5; margin-bottom: 0.4rem;
+    }
+    .project-card-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .project-card-body p { font-size: 0.88rem; color: #555; margin-bottom: 1.2rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+    .stack-tag {
+      background: #f8f8ff; border: 1px solid #e0e0f0; color: #555;
+      padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 500;
+    }
+    .project-card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #f0f0f8;
+    }
+    .btn-view {
+      color: #4f46e5; font-weight: 600; font-size: 0.85rem;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .btn-view:hover { text-decoration: underline; }
+    .collab-badge {
+      font-size: 0.75rem; color: #888;
+      background: #f8f8ff; padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact p { color: #555; max-width: 500px; margin: 0 auto 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      background: #1a1a2e; color: #aaa; font-size: 0.85rem;
+    }
+
+    /* ── PROJECT PAGE PREVIEW ── */
+    #project-preview {
+      background: #fff;
+      border: 2px dashed #c7d2fe;
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin: 3rem 0 0;
+    }
+    #project-preview h3 { color: #4f46e5; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+    .project-page-header { margin-bottom: 2rem; }
+    .project-page-header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .project-page-header p { color: #555; }
+    .project-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-section-block {
+      background: #f8f9fb; border-radius: 8px; padding: 1.2rem;
+      border-left: 3px solid #4f46e5;
+    }
+    .project-section-block h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #4f46e5; margin-bottom: 0.5rem; }
+    .project-section-block p { font-size: 0.85rem; color: #555; }
+    .screenshot-placeholder {
+      background: #e8eaf6; border-radius: 8px;
+      height: 120px; display: flex; align-items: center; justify-content: center;
+      color: #888; font-size: 0.85rem; margin-top: 1.5rem;
+      grid-column: 1 / -1;
+    }
+
+    /* ── MOCKUP LABEL ── */
+    .mockup-banner {
+      background: #4f46e5; color: #fff;
+      text-align: center; padding: 10px;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mockup-banner">MOCKUP — Portfolio Design Preview for Laiba Zaheer</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Laiba Zaheer</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Open to Opportunities</div>
+  <h1>Laiba Zaheer<br/><span>Data &amp; ML Engineer</span></h1>
+  <p class="hero-subtitle">
+    Building intelligent systems from raw data — machine learning research,
+    data pipelines, and BI dashboards that drive real decisions.
+  </p>
+  <div class="hero-buttons">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="https://www.linkedin.com/in/laiba-zaheer-9879a51b0/" target="_blank" class="btn-outline">LinkedIn</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">2</div>
+      <div class="hero-stat-label">Projects Completed</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">ML Models Compared</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">207</div>
+      <div class="hero-stat-label">Sensors Analyzed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <h2>Who I Am</h2>
+  <div class="about-grid">
+    <div style="display:flex;justify-content:center;">
+      <div class="about-avatar">LZ</div>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm a data professional with hands-on experience in machine learning research,
+        data warehousing, and business intelligence. My work spans the full data stack —
+        from building ETL pipelines with Apache Airflow to training and evaluating
+        deep learning models for real-world forecasting tasks.
+      </p>
+      <p>
+        I enjoy turning messy, complex datasets into clear, actionable insights.
+        Whether it's comparing LSTM vs Random Forest on traffic sensor data or
+        designing a star schema for an HIV/TB clinic, I care about building things
+        that are technically rigorous and practically useful.
+      </p>
+      <div class="about-links">
+        <a href="https://www.linkedin.com/in/laiba-zaheer-9879a51b0/" class="tag-link" target="_blank">
+          🔗 LinkedIn
+        </a>
+        <a href="#" class="tag-link">⚙️ GitHub (coming soon)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Technical Skills</p>
+  <h2>What I Work With</h2>
+  <div class="skills-groups">
+    <div class="skill-group">
+      <h4>Languages</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Machine Learning</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Keras</span>
+        <span class="skill-tag">LSTM</span>
+        <span class="skill-tag">Random Forest</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Data Engineering</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Apache Airflow</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">ETL Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>BI &amp; Analytics</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Star Schema</span>
+        <span class="skill-tag">Kimball DWH</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#f8f9fb;">
+  <p class="section-label">Projects</p>
+  <h2>What I've Built</h2>
+  <div class="projects-grid">
+
+    <!-- ML Card -->
+    <div class="project-card">
+      <div class="project-card-banner banner-ml">🚦</div>
+      <div class="project-card-body">
+        <div class="project-domain">Machine Learning · Research</div>
+        <h3>Traffic Speed Prediction — METR-LA</h3>
+        <p>Comparative study of Linear Regression, Random Forest, and LSTM for 60-minute traffic speed forecasting on 207 LA highway sensors.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">LSTM</span>
+          <span class="stack-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="project-card-footer">
+        <a href="project-ml.html" class="btn-view">View Project →</a>
+        <span class="collab-badge">Research Paper</span>
+      </div>
+    </div>
+
+    <!-- DWH Card -->
+    <div class="project-card">
+      <div class="project-card-banner banner-dwh">🏥</div>
+      <div class="project-card-body">
+        <div class="project-domain">Data Warehousing · BI Dashboard</div>
+        <h3>Healthcare DWH — HIV/TB Clinic Analytics</h3>
+        <p>End-to-end data warehouse for an HIV/TB clinic using OpenMRS data — Airflow ETL pipeline, Kimball star schema, and Power BI dashboard.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Apache Airflow</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">Power BI</span>
+          <span class="stack-tag">Docker</span>
+        </div>
+      </div>
+      <div class="project-card-footer">
+        <a href="project-dwh.html" class="btn-view">View Project →</a>
+        <span class="collab-badge">Academic Project</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Project Page Preview -->
+  <div id="project-preview">
+    <h3>📄 What a Project Page looks like (preview)</h3>
+    <div class="project-page-header">
+      <h1>Traffic Speed Prediction — METR-LA</h1>
+      <p>Machine Learning · Research Paper · Python, scikit-learn, TensorFlow</p>
+    </div>
+    <div class="project-sections">
+      <div class="project-section-block">
+        <h4>Problem Statement</h4>
+        <p>Predict highway traffic speed 60 minutes ahead using the last 12 sensor readings from the METR-LA dataset.</p>
+      </div>
+      <div class="project-section-block">
+        <h4>Key Results</h4>
+        <p>Random Forest achieved MAE 1.41 mph — 85% better than baseline Linear Regression. LSTM performed best at 30-min horizon.</p>
+      </div>
+      <div class="project-section-block">
+        <h4>Methodology</h4>
+        <p>EDA → Feature Engineering → GridSearchCV tuning → Chronological train/test split → Multi-horizon evaluation.</p>
+      </div>
+      <div class="project-section-block">
+        <h4>Tech Stack</h4>
+        <p>Python · scikit-learn · TensorFlow/Keras · Pandas · Matplotlib</p>
+      </div>
+      <div class="screenshot-placeholder">
+        📊 Charts &amp; screenshots go here (actual_vs_predicted, error_by_time, lstm_horizons, etc.)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2>Let's Connect</h2>
+  <p>I'm open to data engineering, ML, and analytics roles. Feel free to reach out.</p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/laiba-zaheer-9879a51b0/" class="btn-primary" target="_blank">LinkedIn</a>
+    <a href="mailto:laiba.zaheer@ids-astra.com" class="btn-outline">Email Me</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Laiba Zaheer · Built with Next.js &amp; Tailwind CSS
+</footer>
+
+</body>
+</html>
