@@ -6,7 +6,7 @@ export default function Contact() {
       </p>
       <h2 className="text-3xl font-bold text-gray-900 mb-4">Let&apos;s Connect</h2>
       <p className="text-gray-500 max-w-md mx-auto mb-8">
-        Open to data engineering, ML, and analytics roles.
+        Open to software engineering, backend, and data roles.
       </p>
       <div className="flex gap-4 justify-center flex-wrap">
         <a
@@ -18,7 +18,15 @@ export default function Contact() {
           LinkedIn
         </a>
         <a
-          href="mailto:laiba.zaheer@ids-astra.com"
+          href="https://github.com/Laiba-zaheer20"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-2 border-gray-200 text-gray-600 px-8 py-3 rounded-md font-semibold text-sm hover:border-emerald-500 hover:text-emerald-600 transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          href="mailto:zlaiba82@gmail.com"
           className="border-2 border-gray-200 text-gray-600 px-8 py-3 rounded-md font-semibold text-sm hover:border-emerald-500 hover:text-emerald-600 transition-colors"
         >
           Email Me

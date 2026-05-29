@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Laiba Zaheer — Data Scientist & ML Engineer',
+  title: 'Laiba Zaheer — Software Engineer',
   description:
     'Portfolio of Laiba Zaheer — ML research, data engineering, and BI dashboards.',
 };

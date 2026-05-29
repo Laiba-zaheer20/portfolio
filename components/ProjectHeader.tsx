@@ -32,7 +32,7 @@ export default function ProjectHeader({
     <div className="bg-gray-900 py-16 px-8 md:px-[8%]">
       <Link
         href="/#projects"
-        className="text-gray-500 hover:text-gray-300 text-sm mb-6 inline-block transition-colors"
+        className="text-gray-500 hover:text-gray-300 text-sm mb-8 block transition-colors"
       >
         ← Back to Projects
       </Link>

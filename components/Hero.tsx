@@ -2,17 +2,18 @@ export default function Hero() {
   return (
     <section className="bg-gray-900 min-h-[90vh] flex flex-col justify-center px-8 md:px-[8%]">
       <p className="text-emerald-500 text-xs font-bold tracking-[3px] uppercase mb-6">
-        Data Scientist &amp; ML Engineer
+        Software Engineer
       </p>
       <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-none mb-4">
         Laiba Zaheer.
       </h1>
       <p className="text-gray-400 text-xl md:text-2xl font-medium mb-6">
-        Turning data into decisions.
+        Building systems that scale. Making sense of data.
       </p>
       <p className="text-gray-500 text-base max-w-lg leading-relaxed mb-10">
-        Building intelligent systems from raw data — ML research, data pipelines,
-        and BI dashboards that drive real decisions.
+        3+ years engineering distributed backend systems at Contour Software — REST APIs,
+        real-time data pipelines, and AI integrations. Now pursuing an MS in Data Science
+        at IBA to bridge engineering depth with ML and analytics.
       </p>
       <div className="flex gap-4 flex-wrap">
         <a

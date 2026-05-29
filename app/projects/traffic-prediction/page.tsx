@@ -56,28 +56,60 @@ export default function TrafficPredictionPage() {
         accentColor={project.accentColor}
       />
 
+      {/* Summary strip */}
+      <section className="py-10 px-8 md:px-[8%] bg-emerald-50 border-b border-emerald-100">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl">
+          <div>
+            <p className="text-2xl font-extrabold text-emerald-700">3</p>
+            <p className="text-xs text-gray-500 mt-1">Models compared</p>
+          </div>
+          <div>
+            <p className="text-2xl font-extrabold text-emerald-700">85%</p>
+            <p className="text-xs text-gray-500 mt-1">Error reduction vs baseline</p>
+          </div>
+          <div>
+            <p className="text-2xl font-extrabold text-emerald-700">207</p>
+            <p className="text-xs text-gray-500 mt-1">Real-world sensors</p>
+          </div>
+          <div>
+            <p className="text-2xl font-extrabold text-emerald-700">1.57 mph</p>
+            <p className="text-xs text-gray-500 mt-1">Best MAE (Random Forest)</p>
+          </div>
+        </div>
+      </section>
+
       {/* Overview */}
       <section className="py-16 px-8 md:px-[8%] bg-white">
         <h2 className="text-2xl font-bold text-gray-900 mb-6">Overview</h2>
         <p className="text-gray-600 leading-relaxed max-w-3xl mb-4">
-          Accurate short-term traffic speed forecasting is critical for intelligent transportation systems.
-          This research project compares three supervised learning models on the task of predicting highway
-          traffic speed on the METR-LA dataset.
+          Traffic congestion costs billions in lost productivity annually. Accurate short-term speed
+          forecasting is a core building block for intelligent transport systems — enabling smarter
+          routing, signal control, and congestion alerts. This research project builds an end-to-end
+          ML pipeline on the METR-LA dataset and rigorously compares three model families to understand
+          where each approach wins and fails.
         </p>
-        <h3 className="text-lg font-bold text-gray-900 mt-8 mb-3">Problem Statement</h3>
+        <p className="text-gray-600 leading-relaxed max-w-3xl mb-8">
+          The project covers the full ML workflow: exploratory data analysis, feature engineering from
+          raw time-series, model training with cross-validated hyperparameter search, multi-horizon
+          evaluation, and visual analysis of prediction errors by time of day and forecast horizon.
+        </p>
+
+        <h3 className="text-lg font-bold text-gray-900 mb-3">What I Built</h3>
+        <ul className="list-disc list-inside text-gray-600 space-y-2 mb-8 max-w-3xl">
+          <li>End-to-end preprocessing pipeline — interpolation of missing sensor readings, lag feature construction, and time-of-day encoding</li>
+          <li>Baseline Linear Regression with 14 lag features for a reproducible reference point</li>
+          <li>Random Forest with 28 engineered features, tuned via GridSearchCV with TimeSeriesSplit to prevent data leakage</li>
+          <li>Stacked LSTM (128→64 units) with BatchNorm and Dropout, trained separately for 6 prediction horizons (5–30 min)</li>
+          <li>Comparative evaluation using MAE and RMSE across all horizons, with error breakdown by hour and day</li>
+        </ul>
+
+        <h3 className="text-lg font-bold text-gray-900 mb-3">Problem Statement</h3>
         <p className="text-gray-600 leading-relaxed max-w-3xl">
           Given the last 12 consecutive speed readings (one hour of data at 5-minute intervals) from a
           single highway loop sensor, along with hour-of-day and weekday/weekend features, predict the
-          traffic speed at that sensor 60 minutes into the future. Evaluated using Mean Absolute Error
-          (MAE) in mph.
+          traffic speed at that sensor up to 30 minutes into the future. Evaluated using Mean Absolute
+          Error (MAE) in mph.
         </p>
-        <h3 className="text-lg font-bold text-gray-900 mt-8 mb-3">Objectives</h3>
-        <ul className="list-disc list-inside text-gray-600 space-y-2">
-          <li>Perform EDA on METR-LA to characterise statistical properties and temporal patterns</li>
-          <li>Engineer input features for supervised learning from raw sensor time-series</li>
-          <li>Train and evaluate Linear Regression, Random Forest, and LSTM</li>
-          <li>Compare model performance and quantify trade-offs between complexity and accuracy</li>
-        </ul>
       </section>
 
       {/* Dataset */}
@@ -138,11 +170,35 @@ export default function TrafficPredictionPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-gray-600 max-w-3xl text-sm leading-relaxed">
-          Random Forest achieved the best test performance (MAE 1.57 mph), 85% better than the Linear
-          Regression baseline. LSTM outperforms RF at the 30-minute horizon but underperforms at shorter
-          horizons due to the volatile transition zone problem.
+        <p className="text-gray-600 max-w-3xl text-sm leading-relaxed mb-10">
+          Random Forest achieved the best overall test performance (MAE 1.57 mph), 85% better than the
+          Linear Regression baseline. LSTM outperforms RF at the 30-minute horizon but underperforms at
+          shorter horizons due to the volatile transition zone problem — at 10 minutes ahead, the input
+          window still reflects free-flow conditions when a congestion event has already begun.
         </p>
+
+        <h3 className="text-lg font-bold text-gray-900 mb-4">Key Takeaways</h3>
+        <div className="grid md:grid-cols-3 gap-4 max-w-4xl">
+          {[
+            {
+              title: 'Feature engineering beats depth',
+              body: 'Random Forest with carefully crafted lag and time features outperformed a deep LSTM at short horizons — domain knowledge in features often matters more than model complexity.',
+            },
+            {
+              title: 'LSTM wins at longer horizons',
+              body: 'The LSTM\'s ability to model sequential dependencies becomes a genuine advantage beyond 20 minutes, where the RF\'s locally-computed features start to degrade.',
+            },
+            {
+              title: 'Data leakage is a silent killer',
+              body: 'Using TimeSeriesSplit instead of random cross-validation was critical — random splits allow future data to leak into training, inflating RF performance by ~15%.',
+            },
+          ].map(({ title, body }) => (
+            <div key={title} className="bg-emerald-50 border border-emerald-100 rounded-lg p-5">
+              <p className="font-bold text-gray-900 text-sm mb-2">{title}</p>
+              <p className="text-gray-500 text-xs leading-relaxed">{body}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Visualizations */}

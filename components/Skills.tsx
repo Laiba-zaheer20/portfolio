@@ -1,19 +1,19 @@
 const skillGroups = [
   {
     label: 'Languages',
-    skills: ['Python', 'SQL'],
+    skills: ['C#', 'Python', 'TypeScript', 'JavaScript', 'SQL'],
   },
   {
-    label: 'Machine Learning',
-    skills: ['scikit-learn', 'TensorFlow', 'Keras', 'LSTM', 'Random Forest', 'Linear Regression'],
+    label: 'Backend & Systems',
+    skills: ['.NET', 'Node.js', 'REST APIs', 'RabbitMQ', 'Redis', 'JWT', 'Entity Framework', 'Docker'],
   },
   {
-    label: 'Data Engineering',
-    skills: ['Apache Airflow', 'PostgreSQL', 'MySQL', 'Docker', 'ETL Pipelines', 'Star Schema'],
+    label: 'Data & ML',
+    skills: ['scikit-learn', 'TensorFlow', 'LSTM', 'Pandas', 'Apache Airflow', 'PostgreSQL', 'Power BI'],
   },
   {
-    label: 'BI & Analytics',
-    skills: ['Power BI', 'Kimball DWH', 'Data Modeling'],
+    label: 'Frontend & Cloud',
+    skills: ['React', 'React Native', 'Google Cloud', 'NoSQL', 'Git'],
   },
 ];
 

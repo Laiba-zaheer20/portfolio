@@ -23,14 +23,14 @@ describe('Healthcare DWH page', () => {
   it('renders Pipeline section with both DAGs', () => {
     render(<HealthcareDwhPage />);
     expect(screen.getByRole('heading', { name: 'Airflow Pipeline' })).toBeInTheDocument();
-    expect(screen.getByText(/extract_openmrs_to_staging/)).toBeInTheDocument();
-    expect(screen.getByText(/staging_to_dwh_transform/)).toBeInTheDocument();
+    expect(screen.getAllByText(/extract_openmrs_to_staging/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/staging_to_dwh_transform/).length).toBeGreaterThan(0);
   });
 
   it('renders KPIs section', () => {
     render(<HealthcareDwhPage />);
     expect(screen.getByRole('heading', { name: /KPIs/ })).toBeInTheDocument();
-    expect(screen.getByText(/Return Visit Rate/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Return Visit Rate/).length).toBeGreaterThan(0);
   });
 
   it('renders Key Findings section', () => {

@@ -11,16 +11,16 @@ export default function About() {
         </div>
         <div>
           <p className="text-gray-600 leading-relaxed mb-4">
-            I&apos;m a data professional with hands-on experience in machine learning research,
-            data warehousing, and business intelligence. My work spans the full data stack —
-            from building ETL pipelines with Apache Airflow to training and evaluating deep
-            learning models for real-world forecasting tasks.
+            I&apos;m a Software Engineer with 3+ years of experience at Contour Software, where
+            I design and build scalable distributed systems and backend services. My work spans
+            REST API design, real-time data synchronisation with RabbitMQ, AI integrations using
+            OpenAI APIs, and optimising high-load production systems — reducing latency by up to 60%.
           </p>
           <p className="text-gray-600 leading-relaxed mb-8">
-            I enjoy turning messy, complex datasets into clear, actionable insights. Whether
-            it&apos;s comparing LSTM vs Random Forest on traffic sensor data or designing a star
-            schema for an HIV/TB clinic, I care about building things that are technically
-            rigorous and practically useful.
+            I&apos;m currently pursuing an MS in Data Science at IBA, deepening my expertise in
+            machine learning and data engineering. I enjoy working across the full stack — from
+            distributed backend systems to ML pipelines and BI dashboards — and I care about
+            building things that are both technically rigorous and practically useful.
           </p>
           <div className="flex gap-3 flex-wrap">
             <a
@@ -32,9 +32,15 @@ export default function About() {
             >
               <span aria-hidden="true">🔗</span> LinkedIn
             </a>
-            <span className="inline-flex items-center gap-2 bg-gray-50 text-gray-400 border border-gray-200 px-4 py-2 rounded-md text-sm">
-              <span aria-hidden="true">⚙️</span> GitHub (coming soon)
-            </span>
+            <a
+              href="https://github.com/Laiba-zaheer20"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in new tab)"
+              className="inline-flex items-center gap-2 bg-gray-50 text-emerald-600 border border-gray-200 px-4 py-2 rounded-md text-sm font-semibold hover:bg-emerald-50 transition-colors"
+            >
+              <span aria-hidden="true">⚙️</span> GitHub
+            </a>
           </div>
         </div>
       </div>

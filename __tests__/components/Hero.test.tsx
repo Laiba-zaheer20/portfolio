@@ -9,7 +9,7 @@ describe('Hero', () => {
 
   it('renders the tagline', () => {
     render(<Hero />);
-    expect(screen.getByText('Turning data into decisions.')).toBeInTheDocument();
+    expect(screen.getByText('Building systems that scale. Making sense of data.')).toBeInTheDocument();
   });
 
   it('renders View Projects link pointing to #projects', () => {

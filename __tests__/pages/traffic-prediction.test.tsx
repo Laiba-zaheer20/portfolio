@@ -17,7 +17,7 @@ describe('Traffic Prediction page', () => {
   it('renders Dataset section with key stats', () => {
     render(<TrafficPredictionPage />);
     expect(screen.getByRole('heading', { name: 'Dataset' })).toBeInTheDocument();
-    expect(screen.getByText('207')).toBeInTheDocument();
+    expect(screen.getAllByText('207').length).toBeGreaterThan(0);
   });
 
   it('renders Methodology section with 3 models', () => {
