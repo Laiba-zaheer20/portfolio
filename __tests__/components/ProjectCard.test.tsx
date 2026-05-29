@@ -32,7 +32,7 @@ describe('ProjectCard', () => {
 
   it('renders View Project link to correct slug', () => {
     render(<ProjectCard project={mockProject} />);
-    expect(screen.getByRole('link', { name: /View Project/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /View project: Traffic Speed Prediction/ })).toHaveAttribute(
       'href',
       '/projects/traffic-prediction'
     );

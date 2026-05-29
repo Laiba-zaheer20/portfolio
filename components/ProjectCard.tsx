@@ -15,7 +15,7 @@ const accentMap = {
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const accent = accentMap[project.accentColor];
+  const accent = accentMap[project.accentColor] ?? accentMap.emerald;
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
@@ -40,6 +40,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex items-center justify-between px-6 py-3 border-t border-gray-100">
         <Link
           href={`/projects/${project.slug}`}
+          aria-label={`View project: ${project.title}`}
           className={`text-sm font-bold transition-colors ${accent.link}`}
         >
           View Project →

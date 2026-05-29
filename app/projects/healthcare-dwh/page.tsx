@@ -1,7 +1,9 @@
+import { notFound } from 'next/navigation';
 import ProjectHeader from '@/components/ProjectHeader';
-import { projects } from '@/lib/projects';
+import { getProjectBySlug } from '@/lib/projects';
 
-const project = projects.find((p) => p.slug === 'healthcare-dwh')!;
+const project = getProjectBySlug('healthcare-dwh');
+if (!project) notFound();
 
 const kpis = [
   { name: 'Total Active Patients', formula: 'COUNT(patient_id) WHERE voided = 0', unit: 'Count', freq: 'Monthly' },
@@ -30,7 +32,7 @@ const pipelineSteps = [
 
 const archNodes = [
   'MySQL 8 (OpenMRS)',
-  'Airflow Orchestrator',
+  'Apache Airflow',
   'PostgreSQL Staging',
   'Star Schema DWH',
   'Power BI',

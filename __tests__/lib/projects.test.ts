@@ -1,4 +1,4 @@
-import { projects } from '@/lib/projects';
+import { projects, getProjectBySlug } from '@/lib/projects';
 import type { Project } from '@/lib/projects';
 
 describe('projects data', () => {
@@ -22,5 +22,17 @@ describe('projects data', () => {
     const slugs = projects.map((p) => p.slug);
     expect(slugs).toContain('traffic-prediction');
     expect(slugs).toContain('healthcare-dwh');
+  });
+});
+
+describe('getProjectBySlug', () => {
+  it('returns the matching project for a valid slug', () => {
+    const project = getProjectBySlug('traffic-prediction');
+    expect(project).toBeDefined();
+    expect(project?.slug).toBe('traffic-prediction');
+  });
+
+  it('returns undefined for an unknown slug', () => {
+    expect(getProjectBySlug('does-not-exist')).toBeUndefined();
   });
 });

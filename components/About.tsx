@@ -27,12 +27,13 @@ export default function About() {
               href="https://www.linkedin.com/in/laiba-zaheer-9879a51b0/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in new tab)"
               className="inline-flex items-center gap-2 bg-gray-50 text-emerald-600 border border-gray-200 px-4 py-2 rounded-md text-sm font-semibold hover:bg-emerald-50 transition-colors"
             >
-              🔗 LinkedIn
+              <span aria-hidden="true">🔗</span> LinkedIn
             </a>
             <span className="inline-flex items-center gap-2 bg-gray-50 text-gray-400 border border-gray-200 px-4 py-2 rounded-md text-sm">
-              ⚙️ GitHub (coming soon)
+              <span aria-hidden="true">⚙️</span> GitHub (coming soon)
             </span>
           </div>
         </div>

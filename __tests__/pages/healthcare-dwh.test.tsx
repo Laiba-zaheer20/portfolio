@@ -17,7 +17,7 @@ describe('Healthcare DWH page', () => {
   it('renders Architecture section', () => {
     render(<HealthcareDwhPage />);
     expect(screen.getByRole('heading', { name: 'Architecture' })).toBeInTheDocument();
-    expect(screen.getByText('Apache Airflow')).toBeInTheDocument();
+    expect(screen.getAllByText('Apache Airflow').length).toBeGreaterThan(0);
   });
 
   it('renders Pipeline section with both DAGs', () => {
