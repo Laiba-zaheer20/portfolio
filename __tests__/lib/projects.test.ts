@@ -1,0 +1,26 @@
+import { projects } from '@/lib/projects';
+import type { Project } from '@/lib/projects';
+
+describe('projects data', () => {
+  it('exports an array of 2 projects', () => {
+    expect(projects).toHaveLength(2);
+  });
+
+  it('each project has required fields', () => {
+    projects.forEach((p: Project) => {
+      expect(p.slug).toBeTruthy();
+      expect(p.title).toBeTruthy();
+      expect(p.domain).toBeTruthy();
+      expect(p.description).toBeTruthy();
+      expect(p.stack.length).toBeGreaterThan(0);
+      expect(['emerald', 'blue']).toContain(p.accentColor);
+      expect(p.badge).toBeTruthy();
+    });
+  });
+
+  it('slugs match expected project pages', () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(slugs).toContain('traffic-prediction');
+    expect(slugs).toContain('healthcare-dwh');
+  });
+});
