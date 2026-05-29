@@ -1,9 +1,7 @@
-import { notFound } from 'next/navigation';
 import ProjectHeader from '@/components/ProjectHeader';
 import { getProjectBySlug } from '@/lib/projects';
 
-const project = getProjectBySlug('traffic-prediction');
-if (!project) notFound();
+const project = getProjectBySlug('traffic-prediction')!;
 
 const chartImages = [
   { src: '/images/traffic/actual_vs_predicted_random.png', alt: 'Random Forest: Actual vs Predicted Speed' },

@@ -1,9 +1,7 @@
-import { notFound } from 'next/navigation';
 import ProjectHeader from '@/components/ProjectHeader';
 import { getProjectBySlug } from '@/lib/projects';
 
-const project = getProjectBySlug('healthcare-dwh');
-if (!project) notFound();
+const project = getProjectBySlug('healthcare-dwh')!;
 
 const kpis = [
   { name: 'Total Active Patients', formula: 'COUNT(patient_id) WHERE voided = 0', unit: 'Count', freq: 'Monthly' },
