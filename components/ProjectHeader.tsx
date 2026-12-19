@@ -5,7 +5,7 @@ type ProjectHeaderProps = {
   domain: string;
   stack: string[];
   githubUrl: string | null;
-  accentColor: 'emerald' | 'blue';
+  accentColor: 'emerald' | 'blue' | 'violet';
 };
 
 const accentMap = {
@@ -16,6 +16,10 @@ const accentMap = {
   blue: {
     badge: 'bg-blue-500/20 text-blue-400 border border-blue-500/30',
     button: 'bg-blue-500 hover:bg-blue-600 text-white',
+  },
+  violet: {
+    badge: 'bg-violet-500/20 text-violet-300 border border-violet-500/30',
+    button: 'bg-violet-500 hover:bg-violet-600 text-white',
   },
 };
 

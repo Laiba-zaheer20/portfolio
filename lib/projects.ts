@@ -4,12 +4,23 @@ export type Project = {
   domain: string;
   description: string;
   stack: string[];
-  accentColor: 'emerald' | 'blue';
+  accentColor: 'emerald' | 'blue' | 'violet';
   badge: string;
   githubUrl: string | null;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'rastaclear',
+    title: 'RastaClear — Fog Dispatch for Punjab Motorways',
+    domain: 'MLOps · Cloud Deployment',
+    description:
+      'Forecasts dense fog at 5 Punjab airports and turns it into SEND / HOLD advice per motorway section, priced in PKR. Live on AWS with automated retraining, monitoring and CI/CD. On an unseen winter it would have cut fog costs by 49%.',
+    stack: ['Python', 'scikit-learn', 'FastAPI', 'DVC', 'MLflow', 'Prefect', 'AWS', 'Docker', 'Grafana'],
+    accentColor: 'violet',
+    badge: 'Team Project · Live',
+    githubUrl: 'https://github.com/MarjanFatima/Weatherly',
+  },
   {
     slug: 'traffic-prediction',
     title: 'Traffic Speed Prediction — METR-LA',
