@@ -11,16 +11,18 @@ export default function About() {
         </div>
         <div>
           <p className="text-gray-600 leading-relaxed mb-4">
-            I&apos;m a Software Engineer with 3+ years of experience at Contour Software, where
-            I design and build scalable distributed systems and backend services. My work spans
-            REST API design, real-time data synchronisation with RabbitMQ, AI integrations using
-            OpenAI APIs, and optimising high-load production systems — reducing latency by up to 60%.
+            I&apos;m pursuing an MS in Data Science at IBA, where I build machine learning and data
+            engineering projects end to end: RastaClear, an MLOps system that forecasts dense fog
+            on Punjab motorways and runs live on AWS with CI/CD and monitoring; a traffic speed
+            forecasting study comparing Random Forest and LSTM on 207 LA highway sensors; and a
+            healthcare data warehouse with an Airflow ETL pipeline and Power BI dashboards.
           </p>
           <p className="text-gray-600 leading-relaxed mb-8">
-            I&apos;m currently pursuing an MS in Data Science at IBA, deepening my expertise in
-            machine learning and data engineering. I enjoy working across the full stack — from
-            distributed backend systems to ML pipelines and BI dashboards — and I care about
-            building things that are both technically rigorous and practically useful.
+            Alongside this, I&apos;m a Software Engineer with 4+ years of experience at Contour
+            Software, designing and building scalable distributed systems and backend services. My
+            work spans REST API design, real-time data synchronisation with RabbitMQ, AI
+            integrations using OpenAI APIs, and optimising high-load production systems, reducing
+            latency by up to 60%.
           </p>
           <div className="flex gap-3 flex-wrap">
             <a

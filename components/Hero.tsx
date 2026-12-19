@@ -11,7 +11,7 @@ export default function Hero() {
         Building systems that scale. Making sense of data.
       </p>
       <p className="text-gray-500 text-base max-w-lg leading-relaxed mb-10">
-        3+ years engineering distributed backend systems at Contour Software — REST APIs,
+        4+ years engineering distributed backend systems at Contour Software — REST APIs,
         real-time data pipelines, and AI integrations. Now pursuing an MS in Data Science
         at IBA to bridge engineering depth with ML and analytics.
       </p>
