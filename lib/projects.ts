@@ -16,7 +16,7 @@ export const projects: Project[] = [
     domain: 'MLOps · Cloud Deployment',
     description:
       'Forecasts dense fog at 5 Punjab airports and turns it into SEND / HOLD advice per motorway section, priced in PKR. Live on AWS with automated retraining, monitoring and CI/CD. On an unseen winter it would have cut fog costs by 49%.',
-    stack: ['Python', 'scikit-learn', 'FastAPI', 'DVC', 'MLflow', 'Prefect', 'AWS', 'Docker', 'Grafana'],
+    stack: ['Python', 'scikit-learn', 'FastAPI', 'DVC', 'MLflow', 'Prefect', 'AWS', 'Docker', 'Grafana', 'GitHub Actions', 'CI/CD'],
     accentColor: 'violet',
     badge: 'Team Project · Live',
     githubUrl: 'https://github.com/MarjanFatima/Weatherly',

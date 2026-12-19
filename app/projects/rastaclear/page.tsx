@@ -35,7 +35,8 @@ const archNodes = [
 const devops = [
   { title: 'AWS deployment', body: 'EC2 (Ubuntu, Mumbai) behind an Elastic IP and a DuckDNS domain with Let’s Encrypt HTTPS. nginx serves the console, proxies the API and Grafana, and blocks admin and metrics routes.' },
   { title: 'Cross-account S3', body: 'The data bucket lives in a teammate’s AWS account. The VM reads it through an IAM instance role plus a bucket policy, so no access keys sit on the server.' },
-  { title: 'Continuous deployment', body: 'A push to the branch triggers GitHub Actions, which assumes an AWS role through OIDC and runs the deploy script on the VM with SSM Run Command. No SSH keys or AWS secrets live in GitHub.' },
+  { title: 'Continuous integration', body: 'GitHub Actions runs on every pull request and push to main: ruff lint and the pytest suite, CodeQL code scanning, gitleaks secret scanning, pip-audit and dependency review. A daily job versions the raw data to S3 with DVC.' },
+  { title: 'Continuous deployment', body: 'A push to the deploy branch triggers GitHub Actions, which assumes an AWS role through OIDC and runs the deploy script on the VM with SSM Run Command. No SSH keys or AWS secrets live in GitHub.' },
   { title: 'Observability', body: 'Prometheus scrapes the API every 30 s with 10 alert rules; Grafana runs in Docker with a 20-panel dashboard covering requests, forecasts, model quality and business value.' },
 ];
 
