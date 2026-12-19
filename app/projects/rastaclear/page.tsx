@@ -34,7 +34,7 @@ const archNodes = [
 
 const devops = [
   { title: 'AWS deployment', body: 'EC2 (Ubuntu, Mumbai) behind an Elastic IP and a DuckDNS domain with Let’s Encrypt HTTPS. nginx serves the console, proxies the API and Grafana, and blocks admin and metrics routes.' },
-  { title: 'Cross-account S3', body: 'The data bucket lives in a teammate’s AWS account. The VM reads it through an IAM instance role plus a bucket policy, so no access keys sit on the server.' },
+  { title: 'Cross-account S3', body: 'The data bucket lives in a separate AWS account. The VM reads it through an IAM instance role plus a bucket policy, so no access keys sit on the server.' },
   { title: 'Continuous integration', body: 'GitHub Actions runs on every pull request and push to main: ruff lint and the pytest suite, CodeQL code scanning, gitleaks secret scanning, pip-audit and dependency review. A daily job versions the raw data to S3 with DVC.' },
   { title: 'Continuous deployment', body: 'A push to the deploy branch triggers GitHub Actions, which assumes an AWS role through OIDC and runs the deploy script on the VM with SSM Run Command. No SSH keys or AWS secrets live in GitHub.' },
   { title: 'Observability', body: 'Prometheus scrapes the API every 30 s with 10 alert rules; Grafana runs in Docker with a 20-panel dashboard covering requests, forecasts, model quality and business value.' },
@@ -110,10 +110,9 @@ export default function RastaClearPage() {
           delay. Dispatchers make this call around 3pm with no forecast built for it.
         </p>
         <p className="text-gray-600 leading-relaxed max-w-3xl mb-4">
-          RastaClear forecasts the chance of dense fog tonight and tomorrow night at five airports
+          RastaClear means &ldquo;clear road&rdquo; (<em>rasta</em> is Urdu for road). It forecasts the chance of dense fog tonight and tomorrow night at five airports
           (Lahore, Islamabad, Faisalabad, Multan, Sialkot), maps it onto motorway sections, and turns
-          it into a SEND or HOLD answer priced in rupees. It was built as a five-person MLOps team
-          project; I built the dispatcher console and took the system to production on AWS.
+          it into a SEND or HOLD answer priced in rupees.
         </p>
         <div className="bg-violet-50 border-l-4 border-violet-500 px-6 py-4 max-w-3xl rounded-r-lg">
           <p className="text-violet-800 font-semibold text-sm mb-1">Core Business Question</p>

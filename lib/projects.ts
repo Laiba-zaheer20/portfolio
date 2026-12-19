@@ -15,10 +15,10 @@ export const projects: Project[] = [
     title: 'RastaClear — Fog Dispatch for Punjab Motorways',
     domain: 'MLOps · Cloud Deployment',
     description:
-      'Forecasts dense fog at 5 Punjab airports and turns it into SEND / HOLD advice per motorway section, priced in PKR. Live on AWS with automated retraining, monitoring and CI/CD. On an unseen winter it would have cut fog costs by 49%.',
+      'RastaClear means “clear road” (rasta is Urdu for road). It forecasts dense fog at 5 Punjab airports and turns it into SEND / HOLD advice per motorway section, priced in PKR. Live on AWS with automated retraining, monitoring and CI/CD. On an unseen winter it would have cut fog costs by 49%.',
     stack: ['Python', 'scikit-learn', 'FastAPI', 'DVC', 'MLflow', 'Prefect', 'AWS', 'Docker', 'Grafana', 'GitHub Actions', 'CI/CD'],
     accentColor: 'violet',
-    badge: 'Team Project · Live',
+    badge: 'MLOps Project · Live',
     githubUrl: 'https://github.com/MarjanFatima/Weatherly',
   },
   {
