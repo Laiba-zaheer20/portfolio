@@ -4,12 +4,23 @@ export type Project = {
   domain: string;
   description: string;
   stack: string[];
-  accentColor: 'emerald' | 'blue' | 'violet';
+  accentColor: 'emerald' | 'blue' | 'violet' | 'amber';
   badge: string;
   githubUrl: string | null;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'toolrl-schema-robustness',
+    title: 'ToolRL Under Schema Changes — RL for LLM Tool Calling',
+    domain: 'Reinforcement Learning · LLMs',
+    description:
+      'Reproduces ToolRL (GRPO for LLM tool calling) and stress-tests it when tools are renamed, reworded or reformatted. Trained Qwen2.5 with GRPO and SFT on free Kaggle GPUs: RL stays about 9 points ahead of SFT on changed tools, yet every model, even the released 7B, still loses accuracy.',
+    stack: ['Python', 'PyTorch', 'GRPO', 'TRL', 'vLLM', 'LoRA', 'Qwen2.5', 'Kaggle'],
+    accentColor: 'amber',
+    badge: 'RL Research Project',
+    githubUrl: 'https://github.com/Laiba-zaheer20/ToolRL-Schema-Robustness',
+  },
   {
     slug: 'rastaclear',
     title: 'RastaClear — Fog Dispatch for Punjab Motorways',

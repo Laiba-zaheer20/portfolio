@@ -17,6 +17,11 @@ const accentMap = {
     domain: 'text-violet-600',
     link: 'text-violet-600 hover:text-violet-700',
   },
+  amber: {
+    bar: 'bg-amber-500',
+    domain: 'text-amber-600',
+    link: 'text-amber-600 hover:text-amber-700',
+  },
 };
 
 export default function ProjectCard({ project }: { project: Project }) {

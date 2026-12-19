@@ -2,8 +2,8 @@ import { projects, getProjectBySlug } from '@/lib/projects';
 import type { Project } from '@/lib/projects';
 
 describe('projects data', () => {
-  it('exports an array of 3 projects', () => {
-    expect(projects).toHaveLength(3);
+  it('exports an array of 4 projects', () => {
+    expect(projects).toHaveLength(4);
   });
 
   it('each project has required fields', () => {
@@ -13,7 +13,7 @@ describe('projects data', () => {
       expect(p.domain).toBeTruthy();
       expect(p.description).toBeTruthy();
       expect(p.stack.length).toBeGreaterThan(0);
-      expect(['emerald', 'blue', 'violet']).toContain(p.accentColor);
+      expect(['emerald', 'blue', 'violet', 'amber']).toContain(p.accentColor);
       expect(p.badge).toBeTruthy();
     });
   });
@@ -23,6 +23,7 @@ describe('projects data', () => {
     expect(slugs).toContain('traffic-prediction');
     expect(slugs).toContain('healthcare-dwh');
     expect(slugs).toContain('rastaclear');
+    expect(slugs).toContain('toolrl-schema-robustness');
   });
 });
 
